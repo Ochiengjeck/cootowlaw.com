@@ -3,8 +3,10 @@ import { adminListClients } from "@/lib/data/clients";
 import { AdminPageHeader } from "@/components/admin/page-header";
 import { LinkButton } from "@/components/admin/submit-button";
 import { Table, Thead, Th, Tr, Td, EmptyState } from "@/components/admin/data-table";
+import { ReorderButtons } from "@/components/admin/reorder-buttons";
 import { HandshakeIcon, PencilIcon, PlusIcon } from "@/lib/icons";
 import { DeleteButton } from "./delete-button";
+import { moveClientAction } from "./actions";
 
 export default async function ClientsListPage() {
   const items = await adminListClients();
@@ -24,18 +26,26 @@ export default async function ClientsListPage() {
       <Table>
         <Thead>
           <tr>
+            <Th />
             <Th>Name</Th>
             <Th>Industry</Th>
-            <Th>Order</Th>
             <Th />
           </tr>
         </Thead>
         <tbody>
-          {items.map((item) => (
+          {items.map((item, i) => (
             <Tr key={item.id}>
+              <Td className="w-8">
+                <ReorderButtons
+                  label={item.name}
+                  onMoveUp={moveClientAction.bind(null, item.id, "up")}
+                  onMoveDown={moveClientAction.bind(null, item.id, "down")}
+                  disableUp={i === 0}
+                  disableDown={i === items.length - 1}
+                />
+              </Td>
               <Td className="font-medium">{item.name}</Td>
               <Td className="text-slate">{item.industry}</Td>
-              <Td className="text-slate">{item.sortOrder}</Td>
               <Td className="text-right">
                 <div className="flex items-center justify-end gap-2">
                   <Link

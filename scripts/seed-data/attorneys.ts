@@ -32,7 +32,7 @@ export const attorneysSeed: AttorneySeed[] = [
     bioHtml:
       "<p>Patrick heads the firm's Conveyancing practice across both the Nairobi and Mombasa offices, and is the Partner in Charge of the Nairobi office. His practice spans conveyancing and property law, mining law (prospecting, licensing, acquisition, and disputes), litigation, employment and labour law, and environmental law.</p><p>He was lead counsel for mining ventures in the Kwale district, including titanium mining rights negotiations for Tiomin Resources Inc. of Canada on Kenya's South Coast. He is a council member of the Law Society of Kenya – Mombasa Chapter, and Chairman of the executive committee of the Mombasa Sports Club.</p>",
     officeSlug: "nairobi",
-    sortOrder: 1,
+    sortOrder: 2,
     practiceAreaSlugs: ["conveyancing-real-estate", "litigation"],
   },
   {
@@ -45,7 +45,7 @@ export const attorneysSeed: AttorneySeed[] = [
     bioHtml:
       "<p>Samuel is the firm's Managing Partner. He heads the firm's Family, Criminal and Succession division, with a practice covering family and child law, criminal law, succession and probate, and litigation in security documentation, banking, and property. He also oversees the firm's financial management.</p><p>He has undertaken significant pro bono work for vulnerable children across Kenyan districts, served on the Law Society of Kenya's Disciplinary Committee (2006–2009), and holds Board of Governors roles. He is active in the Rotary Club and the Mombasa Sports Club.</p>",
     officeSlug: null,
-    sortOrder: 2,
+    sortOrder: 1,
     practiceAreaSlugs: ["litigation"],
   },
   {

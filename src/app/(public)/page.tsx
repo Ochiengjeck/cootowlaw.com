@@ -87,8 +87,8 @@ export default async function HomePage() {
                   ))}
                 </div>
                 <p className="text-sm text-white/80">
-                  <span className="font-semibold text-white">{caseBriefs.length}+</span> landmark
-                  briefs resolved
+                  <span className="font-semibold text-white">{caseBriefs.length}+</span>{" "}
+                  {settings?.landmarkBriefsLabel ?? "landmark briefs"}
                 </p>
               </div>
             )}
@@ -101,13 +101,13 @@ export default async function HomePage() {
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
           <div className="text-center">
             <p className="font-serif text-2xl font-semibold text-purple-600 sm:text-3xl lg:text-4xl">
-              26 Years of Excellence
+              {settings?.anniversaryHeadline ?? "20 Years of Excellence"}
             </p>
             <p className="mt-2 text-sm text-slate sm:text-base">
-              A Heritage of Trust. A Vision for the Future.
+              {settings?.anniversarySubtext ?? "A Heritage of Trust. A Vision for the Future."}
             </p>
             <p className="mt-1 text-[11px] uppercase tracking-widest text-slate/70 sm:text-xs">
-              Cootow &amp; Associates Advocates | 2006–2026
+              {settings?.anniversaryCaption ?? "Cootow & Associates Advocates | 2006–2026"}
             </p>
           </div>
 
@@ -162,7 +162,8 @@ export default async function HomePage() {
               <PartnersCarousel partners={allPartners} />
             </div>
             <p className="mt-10 text-center font-serif text-lg font-semibold text-purple-700 sm:text-xl">
-              Over 10 Decades of Combined Partner Experience
+              {settings?.combinedExperienceText ??
+                "Over 10 Decades of Combined Partners' Experience"}
             </p>
           </div>
         </section>

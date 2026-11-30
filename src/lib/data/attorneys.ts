@@ -119,6 +119,13 @@ export async function updateAttorney(id: string, input: AttorneyInput) {
   }
 }
 
+export async function updateAttorneySortOrder(id: string, sortOrder: number) {
+  await db
+    .update(attorneys)
+    .set({ sortOrder, updatedAt: new Date() })
+    .where(eq(attorneys.id, id));
+}
+
 export async function deleteAttorney(id: string) {
   await db.delete(attorneyPracticeAreas).where(eq(attorneyPracticeAreas.attorneyId, id));
   await db.delete(attorneys).where(eq(attorneys.id, id));

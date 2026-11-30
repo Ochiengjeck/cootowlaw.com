@@ -49,6 +49,10 @@ export async function updateClient(id: string, input: ClientInput) {
     .where(eq(clients.id, id));
 }
 
+export async function updateClientSortOrder(id: string, sortOrder: number) {
+  await db.update(clients).set({ sortOrder, updatedAt: new Date() }).where(eq(clients.id, id));
+}
+
 export async function deleteClient(id: string) {
   await db.delete(clients).where(eq(clients.id, id));
 }

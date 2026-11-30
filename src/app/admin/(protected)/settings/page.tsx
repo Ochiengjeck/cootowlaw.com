@@ -43,6 +43,11 @@ export default async function SettingsPage() {
             careersHtml: settings.careersHtml,
             privacyPolicyHtml: settings.privacyPolicyHtml,
             termsOfServiceHtml: settings.termsOfServiceHtml,
+            landmarkBriefsLabel: settings.landmarkBriefsLabel,
+            anniversaryHeadline: settings.anniversaryHeadline,
+            anniversarySubtext: settings.anniversarySubtext,
+            anniversaryCaption: settings.anniversaryCaption,
+            combinedExperienceText: settings.combinedExperienceText,
           }}
         />
       ) : (

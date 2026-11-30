@@ -4,11 +4,14 @@ import { redirect } from "next/navigation";
 import { updateTag } from "next/cache";
 import { getCurrentAdmin } from "@/lib/auth";
 import {
+  adminListCaseBriefs,
   createCaseBrief,
   deleteCaseBrief,
   updateCaseBrief,
+  updateCaseBriefSortOrder,
   type CaseBriefInput,
 } from "@/lib/data/case-briefs";
+import { computeReorderSwap } from "@/lib/reorder";
 
 export type CaseBriefFormState = { error?: string } | undefined;
 
@@ -84,5 +87,16 @@ export async function deleteCaseBriefAction(id: string, slug: string) {
   await deleteCaseBrief(id);
   updateTag("case-briefs-list");
   updateTag(`case-brief:${slug}`);
+  redirect("/admin/cases");
+}
+
+export async function moveCaseBriefAction(id: string, direction: "up" | "down") {
+  await getCurrentAdmin();
+  const all = await adminListCaseBriefs();
+  const swap = computeReorderSwap(all, id, direction);
+  if (swap) {
+    await Promise.all(swap.map((s) => updateCaseBriefSortOrder(s.id, s.sortOrder)));
+    updateTag("case-briefs-list");
+  }
   redirect("/admin/cases");
 }

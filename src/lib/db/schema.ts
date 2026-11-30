@@ -258,6 +258,11 @@ export const siteSettings = mysqlTable("site_settings", {
   privacyPolicyHtml: text("privacy_policy_html"),
   termsOfServiceHtml: text("terms_of_service_html"),
   careersHtml: text("careers_html"),
+  landmarkBriefsLabel: varchar("landmark_briefs_label", { length: 255 }),
+  anniversaryHeadline: varchar("anniversary_headline", { length: 255 }),
+  anniversarySubtext: varchar("anniversary_subtext", { length: 500 }),
+  anniversaryCaption: varchar("anniversary_caption", { length: 500 }),
+  combinedExperienceText: varchar("combined_experience_text", { length: 500 }),
   ...timestamps(),
 });
 

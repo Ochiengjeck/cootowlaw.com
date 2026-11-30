@@ -1,6 +1,6 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { asc, desc, eq, isNotNull } from "drizzle-orm";
+import { asc, eq, isNotNull } from "drizzle-orm";
 import { cacheTag } from "next/cache";
 import { connection } from "next/server";
 import { db } from "@/lib/db";
@@ -28,7 +28,10 @@ export async function getDownloads() {
 
 export async function adminListDownloads() {
   await connection();
-  return db.select().from(downloads).orderBy(desc(downloads.createdAt));
+  return db
+    .select()
+    .from(downloads)
+    .orderBy(asc(downloads.category), asc(downloads.sortOrder));
 }
 
 export async function adminGetDownload(id: string) {
@@ -47,6 +50,13 @@ export async function updateDownload(id: string, input: DownloadInput) {
   await db
     .update(downloads)
     .set({ ...input, updatedAt: new Date() })
+    .where(eq(downloads.id, id));
+}
+
+export async function updateDownloadSortOrder(id: string, sortOrder: number) {
+  await db
+    .update(downloads)
+    .set({ sortOrder, updatedAt: new Date() })
     .where(eq(downloads.id, id));
 }
 

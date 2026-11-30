@@ -4,11 +4,14 @@ import { redirect } from "next/navigation";
 import { updateTag } from "next/cache";
 import { getCurrentAdmin } from "@/lib/auth";
 import {
+  adminListJobPostings,
   createJobPosting,
   deleteJobPosting,
   updateJobPosting,
+  updateJobPostingSortOrder,
   type JobPostingInput,
 } from "@/lib/data/job-postings";
+import { computeReorderSwap } from "@/lib/reorder";
 
 export type JobPostingFormState = { error?: string } | undefined;
 
@@ -82,5 +85,16 @@ export async function deleteJobPostingAction(id: string, slug: string) {
   await deleteJobPosting(id);
   updateTag("job-postings-list");
   updateTag(`job-posting:${slug}`);
+  redirect("/admin/jobs");
+}
+
+export async function moveJobPostingAction(id: string, direction: "up" | "down") {
+  await getCurrentAdmin();
+  const all = await adminListJobPostings();
+  const swap = computeReorderSwap(all, id, direction);
+  if (swap) {
+    await Promise.all(swap.map((s) => updateJobPostingSortOrder(s.id, s.sortOrder)));
+    updateTag("job-postings-list");
+  }
   redirect("/admin/jobs");
 }

@@ -79,6 +79,10 @@ export async function updateOffice(id: string, input: OfficeInput) {
     .where(eq(offices.id, id));
 }
 
+export async function updateOfficeSortOrder(id: string, sortOrder: number) {
+  await db.update(offices).set({ sortOrder, updatedAt: new Date() }).where(eq(offices.id, id));
+}
+
 export async function deleteOffice(id: string) {
   await db.delete(offices).where(eq(offices.id, id));
 }

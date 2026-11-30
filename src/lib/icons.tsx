@@ -188,6 +188,7 @@ export const XIcon = (p: IconProps) => <Icon {...p} d="M6 6l12 12M18 6L6 18" />;
 
 /** Chevron down — expand/disclosure affordance. */
 export const ChevronDownIcon = (p: IconProps) => <Icon {...p} d="M6 9l6 6 6-6" />;
+export const ChevronUpIcon = (p: IconProps) => <Icon {...p} d="M6 15l6-6 6 6" />;
 
 /** Chevron right — breadcrumb/forward affordance. */
 export const ChevronRightIcon = (p: IconProps) => <Icon {...p} d="M9 6l6 6-6 6" />;
@@ -254,6 +255,10 @@ export const UndoIcon = (p: IconProps) => (
 
 export const RedoIcon = (p: IconProps) => (
   <Icon {...p} d="M15 7l5 5-5 5M20 12H10a6 6 0 000 12h1" />
+);
+
+export const HomeIcon = (p: IconProps) => (
+  <Icon {...p} d="M3 11.5L12 4l9 7.5M5 10v9a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1v-9" />
 );
 
 /** Download arrow — Downloads section (public cards, admin nav). */

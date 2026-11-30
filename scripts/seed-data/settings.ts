@@ -63,4 +63,9 @@ export const settingsSeed = {
   // 2019 is directly relevant since this is a law firm).
   privacyPolicyHtml: null,
   careersHtml: "<p>We don't have open vacancies at the moment. Please check back later.</p>",
+  landmarkBriefsLabel: "landmark briefs",
+  anniversaryHeadline: "20 Years of Excellence",
+  anniversarySubtext: "A Heritage of Trust. A Vision for the Future.",
+  anniversaryCaption: "Cootow & Associates Advocates | 2006–2026",
+  combinedExperienceText: "Over 10 Decades of Combined Partners' Experience",
 };

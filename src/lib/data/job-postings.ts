@@ -63,6 +63,13 @@ export async function updateJobPosting(id: string, input: JobPostingInput) {
     .where(eq(jobPostings.id, id));
 }
 
+export async function updateJobPostingSortOrder(id: string, sortOrder: number) {
+  await db
+    .update(jobPostings)
+    .set({ sortOrder, updatedAt: new Date() })
+    .where(eq(jobPostings.id, id));
+}
+
 export async function deleteJobPosting(id: string) {
   await db.delete(jobPostings).where(eq(jobPostings.id, id));
 }

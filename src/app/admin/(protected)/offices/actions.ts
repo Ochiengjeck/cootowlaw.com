@@ -3,7 +3,15 @@
 import { redirect } from "next/navigation";
 import { updateTag } from "next/cache";
 import { getCurrentAdmin } from "@/lib/auth";
-import { createOffice, deleteOffice, updateOffice, type OfficeInput } from "@/lib/data/offices";
+import {
+  adminListOffices,
+  createOffice,
+  deleteOffice,
+  updateOffice,
+  updateOfficeSortOrder,
+  type OfficeInput,
+} from "@/lib/data/offices";
+import { computeReorderSwap } from "@/lib/reorder";
 
 export type OfficeFormState = { error?: string } | undefined;
 
@@ -80,5 +88,16 @@ export async function deleteOfficeAction(id: string, slug: string) {
   await deleteOffice(id);
   updateTag("offices-list");
   updateTag(`office:${slug}`);
+  redirect("/admin/offices");
+}
+
+export async function moveOfficeAction(id: string, direction: "up" | "down") {
+  await getCurrentAdmin();
+  const all = await adminListOffices();
+  const swap = computeReorderSwap(all, id, direction);
+  if (swap) {
+    await Promise.all(swap.map((s) => updateOfficeSortOrder(s.id, s.sortOrder)));
+    updateTag("offices-list");
+  }
   redirect("/admin/offices");
 }

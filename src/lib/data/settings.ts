@@ -29,6 +29,11 @@ export type SettingsInput = {
   careersHtml: string | null;
   privacyPolicyHtml: string | null;
   termsOfServiceHtml: string | null;
+  landmarkBriefsLabel: string | null;
+  anniversaryHeadline: string | null;
+  anniversarySubtext: string | null;
+  anniversaryCaption: string | null;
+  combinedExperienceText: string | null;
 };
 
 export async function getSiteSettings() {

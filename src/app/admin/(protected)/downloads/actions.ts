@@ -6,11 +6,14 @@ import { updateTag } from "next/cache";
 import { getCurrentAdmin } from "@/lib/auth";
 import {
   adminGetDownload,
+  adminListDownloads,
   createDownload,
   deleteDownload,
   updateDownload,
+  updateDownloadSortOrder,
   type DownloadInput,
 } from "@/lib/data/downloads";
+import { computeReorderSwap } from "@/lib/reorder";
 
 export type DownloadFormState = { error?: string } | undefined;
 
@@ -96,5 +99,16 @@ export async function deleteDownloadAction(id: string) {
 
   await deleteDownload(id);
   updateTag("downloads-list");
+  redirect("/admin/downloads");
+}
+
+export async function moveDownloadAction(id: string, category: string, direction: "up" | "down") {
+  await getCurrentAdmin();
+  const scoped = (await adminListDownloads()).filter((d) => d.category === category);
+  const swap = computeReorderSwap(scoped, id, direction);
+  if (swap) {
+    await Promise.all(swap.map((s) => updateDownloadSortOrder(s.id, s.sortOrder)));
+    updateTag("downloads-list");
+  }
   redirect("/admin/downloads");
 }

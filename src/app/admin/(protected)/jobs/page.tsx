@@ -4,8 +4,10 @@ import { AdminPageHeader } from "@/components/admin/page-header";
 import { LinkButton } from "@/components/admin/submit-button";
 import { StatusBadge } from "@/components/admin/status-badge";
 import { Table, Thead, Th, Tr, Td, EmptyState } from "@/components/admin/data-table";
+import { ReorderButtons } from "@/components/admin/reorder-buttons";
 import { BriefcaseIcon, PencilIcon, PlusIcon } from "@/lib/icons";
 import { DeleteButton } from "./delete-button";
+import { moveJobPostingAction } from "./actions";
 
 export default async function JobPostingsListPage() {
   const items = await adminListJobPostings();
@@ -25,6 +27,7 @@ export default async function JobPostingsListPage() {
       <Table>
         <Thead>
           <tr>
+            <Th />
             <Th>Title</Th>
             <Th>Location</Th>
             <Th>Status</Th>
@@ -32,8 +35,17 @@ export default async function JobPostingsListPage() {
           </tr>
         </Thead>
         <tbody>
-          {items.map((item) => (
+          {items.map((item, i) => (
             <Tr key={item.id}>
+              <Td className="w-8">
+                <ReorderButtons
+                  label={item.title}
+                  onMoveUp={moveJobPostingAction.bind(null, item.id, "up")}
+                  onMoveDown={moveJobPostingAction.bind(null, item.id, "down")}
+                  disableUp={i === 0}
+                  disableDown={i === items.length - 1}
+                />
+              </Td>
               <Td className="font-medium">{item.title}</Td>
               <Td className="text-slate">{item.location}</Td>
               <Td>

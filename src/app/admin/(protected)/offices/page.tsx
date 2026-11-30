@@ -3,8 +3,10 @@ import { adminListOffices } from "@/lib/data/offices";
 import { AdminPageHeader } from "@/components/admin/page-header";
 import { LinkButton } from "@/components/admin/submit-button";
 import { Table, Thead, Th, Tr, Td, EmptyState } from "@/components/admin/data-table";
+import { ReorderButtons } from "@/components/admin/reorder-buttons";
 import { BuildingIcon, PencilIcon, PlusIcon } from "@/lib/icons";
 import { DeleteButton } from "./delete-button";
+import { moveOfficeAction } from "./actions";
 
 export default async function OfficesListPage() {
   const items = await adminListOffices();
@@ -24,20 +26,28 @@ export default async function OfficesListPage() {
       <Table>
         <Thead>
           <tr>
+            <Th />
             <Th>Name</Th>
             <Th>City</Th>
             <Th>Slug</Th>
-            <Th>Order</Th>
             <Th />
           </tr>
         </Thead>
         <tbody>
-          {items.map((item) => (
+          {items.map((item, i) => (
             <Tr key={item.id}>
+              <Td className="w-8">
+                <ReorderButtons
+                  label={item.name}
+                  onMoveUp={moveOfficeAction.bind(null, item.id, "up")}
+                  onMoveDown={moveOfficeAction.bind(null, item.id, "down")}
+                  disableUp={i === 0}
+                  disableDown={i === items.length - 1}
+                />
+              </Td>
               <Td className="font-medium">{item.name}</Td>
               <Td className="text-slate">{item.city}</Td>
               <Td className="text-slate">{item.slug}</Td>
-              <Td className="text-slate">{item.sortOrder}</Td>
               <Td className="text-right">
                 <div className="flex items-center justify-end gap-2">
                   <Link

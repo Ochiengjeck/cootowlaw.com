@@ -31,6 +31,12 @@ function parseForm(formData: FormData, officeSlugs: string[]): SettingsInput | {
   const logoId = String(formData.get("logoId") ?? "").trim() || null;
   const homeHeroImageId = String(formData.get("homeHeroImageId") ?? "").trim() || null;
   const aboutHeroImageId = String(formData.get("aboutHeroImageId") ?? "").trim() || null;
+  const landmarkBriefsLabel = String(formData.get("landmarkBriefsLabel") ?? "").trim() || null;
+  const anniversaryHeadline = String(formData.get("anniversaryHeadline") ?? "").trim() || null;
+  const anniversarySubtext = String(formData.get("anniversarySubtext") ?? "").trim() || null;
+  const anniversaryCaption = String(formData.get("anniversaryCaption") ?? "").trim() || null;
+  const combinedExperienceText =
+    String(formData.get("combinedExperienceText") ?? "").trim() || null;
 
   const socialLinks: Record<string, string> = {};
   for (const line of String(formData.get("socialLinks") ?? "").split("\n")) {
@@ -74,6 +80,11 @@ function parseForm(formData: FormData, officeSlugs: string[]): SettingsInput | {
     careersHtml,
     privacyPolicyHtml,
     termsOfServiceHtml,
+    landmarkBriefsLabel,
+    anniversaryHeadline,
+    anniversarySubtext,
+    anniversaryCaption,
+    combinedExperienceText,
   };
 }
 

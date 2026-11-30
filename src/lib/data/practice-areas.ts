@@ -72,6 +72,13 @@ export async function updatePracticeArea(id: string, input: PracticeAreaInput) {
     .where(eq(practiceAreas.id, id));
 }
 
+export async function updatePracticeAreaSortOrder(id: string, sortOrder: number) {
+  await db
+    .update(practiceAreas)
+    .set({ sortOrder, updatedAt: new Date() })
+    .where(eq(practiceAreas.id, id));
+}
+
 export async function deletePracticeArea(id: string) {
   await db.delete(practiceAreas).where(eq(practiceAreas.id, id));
 }

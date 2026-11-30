@@ -4,12 +4,15 @@ import { redirect } from "next/navigation";
 import { updateTag } from "next/cache";
 import { getCurrentAdmin } from "@/lib/auth";
 import {
+  adminListPracticeAreas,
   createPracticeArea,
   deletePracticeArea,
   updatePracticeArea,
+  updatePracticeAreaSortOrder,
   type PracticeAreaInput,
   type PracticeAreaService,
 } from "@/lib/data/practice-areas";
+import { computeReorderSwap } from "@/lib/reorder";
 
 export type PracticeAreaFormState = { error?: string } | undefined;
 
@@ -79,5 +82,16 @@ export async function deletePracticeAreaAction(id: string, slug: string) {
   await deletePracticeArea(id);
   updateTag("practice-areas-list");
   updateTag(`practice-area:${slug}`);
+  redirect("/admin/practice-areas");
+}
+
+export async function movePracticeAreaAction(id: string, direction: "up" | "down") {
+  await getCurrentAdmin();
+  const all = await adminListPracticeAreas();
+  const swap = computeReorderSwap(all, id, direction);
+  if (swap) {
+    await Promise.all(swap.map((s) => updatePracticeAreaSortOrder(s.id, s.sortOrder)));
+    updateTag("practice-areas-list");
+  }
   redirect("/admin/practice-areas");
 }

@@ -71,6 +71,13 @@ export async function updateCaseBrief(id: string, input: CaseBriefInput) {
     .where(eq(caseBriefs.id, id));
 }
 
+export async function updateCaseBriefSortOrder(id: string, sortOrder: number) {
+  await db
+    .update(caseBriefs)
+    .set({ sortOrder, updatedAt: new Date() })
+    .where(eq(caseBriefs.id, id));
+}
+
 export async function deleteCaseBrief(id: string) {
   await db.delete(caseBriefs).where(eq(caseBriefs.id, id));
 }

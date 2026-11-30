@@ -4,12 +4,15 @@ import { redirect } from "next/navigation";
 import { updateTag } from "next/cache";
 import { getCurrentAdmin } from "@/lib/auth";
 import {
+  adminListAttorneys,
   createAttorney,
   deleteAttorney,
   updateAttorney,
+  updateAttorneySortOrder,
   type AttorneyInput,
 } from "@/lib/data/attorneys";
 import { attorneyTiers } from "@/lib/db/schema";
+import { computeReorderSwap } from "@/lib/reorder";
 
 export type AttorneyFormState = { error?: string } | undefined;
 
@@ -93,5 +96,16 @@ export async function deleteAttorneyAction(id: string, slug: string) {
   await deleteAttorney(id);
   updateTag("attorneys-list");
   updateTag(`attorney:${slug}`);
+  redirect("/admin/attorneys");
+}
+
+export async function moveAttorneyAction(id: string, tier: string, direction: "up" | "down") {
+  await getCurrentAdmin();
+  const scoped = (await adminListAttorneys()).filter((a) => a.tier === tier);
+  const swap = computeReorderSwap(scoped, id, direction);
+  if (swap) {
+    await Promise.all(swap.map((s) => updateAttorneySortOrder(s.id, s.sortOrder)));
+    updateTag("attorneys-list");
+  }
   redirect("/admin/attorneys");
 }

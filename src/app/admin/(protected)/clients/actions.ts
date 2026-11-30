@@ -3,7 +3,15 @@
 import { redirect } from "next/navigation";
 import { updateTag } from "next/cache";
 import { getCurrentAdmin } from "@/lib/auth";
-import { createClient, deleteClient, updateClient, type ClientInput } from "@/lib/data/clients";
+import {
+  adminListClients,
+  createClient,
+  deleteClient,
+  updateClient,
+  updateClientSortOrder,
+  type ClientInput,
+} from "@/lib/data/clients";
+import { computeReorderSwap } from "@/lib/reorder";
 
 export type ClientFormState = { error?: string } | undefined;
 
@@ -52,5 +60,16 @@ export async function deleteClientAction(id: string) {
   await getCurrentAdmin();
   await deleteClient(id);
   updateTag("clients-list");
+  redirect("/admin/clients");
+}
+
+export async function moveClientAction(id: string, direction: "up" | "down") {
+  await getCurrentAdmin();
+  const all = await adminListClients();
+  const swap = computeReorderSwap(all, id, direction);
+  if (swap) {
+    await Promise.all(swap.map((s) => updateClientSortOrder(s.id, s.sortOrder)));
+    updateTag("clients-list");
+  }
   redirect("/admin/clients");
 }

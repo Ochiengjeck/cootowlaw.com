@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { excerpt } from "@/lib/excerpt";
 import { attorneyPhotoStyle } from "@/lib/attorney-photo-position";
+import { ScaleIcon } from "@/lib/icons";
 
 type Photo = { url: string; alt: string } | null | undefined;
 
@@ -13,15 +14,6 @@ export type PartnerCardAttorney = {
   bioHtml: string | null;
   photo: Photo;
 };
-
-function initials(name: string) {
-  return name
-    .split(" ")
-    .map((p) => p[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-}
 
 export function PartnerCard({ attorney }: { attorney: PartnerCardAttorney }) {
   const credentialsLine = excerpt(attorney.credentials, 60);
@@ -46,9 +38,9 @@ export function PartnerCard({ attorney }: { attorney: PartnerCardAttorney }) {
         ) : (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 flex items-center justify-center select-none font-serif text-6xl font-bold text-white/10"
+            className="pointer-events-none absolute inset-0 flex items-center justify-center select-none"
           >
-            {initials(attorney.name)}
+            <ScaleIcon className="h-20 w-20 text-white/10" />
           </span>
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/55 to-transparent" />

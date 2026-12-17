@@ -186,6 +186,7 @@ body {
   color: var(--charcoal);
 }
 .rich-text h3 {
+  clear: left;
   margin: 1.5em 0 0.5em;
   font-family: var(--font-serif);
   font-size: 1.125em;

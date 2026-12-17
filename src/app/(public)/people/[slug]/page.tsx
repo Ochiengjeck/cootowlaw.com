@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAttorneyBySlug, getAttorneys } from "@/lib/data/attorneys";
 import { Reveal } from "@/components/ui/reveal";
-import { PersonIcon, CheckIcon, MailIcon } from "@/lib/icons";
+import { CheckIcon, MailIcon } from "@/lib/icons";
 import { attorneyPhotoStyle } from "@/lib/attorney-photo-position";
 
 const TIER_LABEL: Record<string, string> = {
@@ -34,7 +34,7 @@ export default async function AttorneyPage({ params }: { params: Promise<{ slug:
   if (!attorney) notFound();
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
       <Reveal>
         <Link
           href="/people"
@@ -45,53 +45,52 @@ export default async function AttorneyPage({ params }: { params: Promise<{ slug:
       </Reveal>
 
       <Reveal delay={80}>
-        <div className="mt-6 flex flex-col items-start gap-6 sm:flex-row">
-          <div className="relative h-56 w-44 shrink-0 overflow-hidden rounded-2xl bg-muted sm:h-64 sm:w-52">
-            {attorney.photo ? (
-              <Image
-                src={attorney.photo.url}
-                alt={attorney.photo.alt || attorney.name}
-                fill
-                sizes="208px"
-                quality={90}
-                style={attorneyPhotoStyle(attorney.slug)}
-                className="object-cover"
-              />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center text-slate/40">
-                <PersonIcon className="h-16 w-16" />
-              </div>
-            )}
-          </div>
-          <div className="pt-1">
-            <p className="text-xs font-semibold uppercase tracking-widest text-purple-600">
-              {TIER_LABEL[attorney.tier]}
-            </p>
-            <h1 className="mt-1 font-serif text-3xl font-semibold text-charcoal sm:text-4xl">
-              {attorney.name}
-            </h1>
-            <p className="mt-1 text-slate">{attorney.title}</p>
-            {attorney.office && <p className="mt-1 text-sm text-slate">{attorney.office.name}</p>}
-            {attorney.email && (
-              <a
-                href={`mailto:${attorney.email}`}
-                className="mt-3 inline-flex items-center gap-2 rounded-full border border-border bg-white px-4 py-2 text-sm text-charcoal transition-colors hover:border-purple-500 hover:text-purple-600"
-              >
-                <MailIcon className="h-4 w-4 text-purple-600" />
-                {attorney.email}
-              </a>
-            )}
-          </div>
+        <div className="mt-6">
+          <p className="text-xs font-semibold uppercase tracking-widest text-purple-600">
+            {TIER_LABEL[attorney.tier]}
+          </p>
+          <h1 className="mt-1 font-serif text-3xl font-semibold text-charcoal sm:text-4xl">
+            {attorney.name}
+          </h1>
+          <p className="mt-1 text-slate">{attorney.title}</p>
+          {attorney.office && <p className="mt-1 text-sm text-slate">{attorney.office.name}</p>}
+          {attorney.email && (
+            <a
+              href={`mailto:${attorney.email}`}
+              className="mt-3 inline-flex items-center gap-2 rounded-full border border-border bg-white px-4 py-2 text-sm text-charcoal transition-colors hover:border-purple-500 hover:text-purple-600"
+            >
+              <MailIcon className="h-4 w-4 text-purple-600" />
+              {attorney.email}
+            </a>
+          )}
         </div>
       </Reveal>
 
-      {attorney.bioHtml && (
+      {(attorney.photo || attorney.bioHtml) && (
         <Reveal delay={140}>
-          <div
-            id="background"
-            className="rich-text mt-8 scroll-mt-20"
-            dangerouslySetInnerHTML={{ __html: attorney.bioHtml }}
-          />
+          <div className="mt-10">
+            {attorney.photo && (
+              <div className="relative float-left mr-6 mb-4 aspect-[4/5] w-56 shrink-0 overflow-hidden rounded-2xl bg-muted sm:w-72 md:w-80 lg:w-96">
+                <Image
+                  src={attorney.photo.url}
+                  alt={attorney.photo.alt || attorney.name}
+                  fill
+                  sizes="(min-width: 1024px) 384px, (min-width: 768px) 320px, (min-width: 640px) 288px, 224px"
+                  quality={90}
+                  style={attorneyPhotoStyle(attorney.slug)}
+                  className="object-cover"
+                />
+              </div>
+            )}
+            {attorney.bioHtml && (
+              <div
+                id="background"
+                className="rich-text"
+                dangerouslySetInnerHTML={{ __html: attorney.bioHtml }}
+              />
+            )}
+            <div className="clear-both" />
+          </div>
         </Reveal>
       )}
 

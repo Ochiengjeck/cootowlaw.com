@@ -14,23 +14,12 @@ const attorneyPhotoFocalX: Record<string, number> = {
   "roselyne-alwar": 73,
 };
 
-// Vertical focal-point overrides. These 5 partner photos are tightly cropped
-// portraits (close to the head, little headroom above it) in boxes that are
-// wider/shorter than the source photo, so a centered crop (the CSS default,
-// 50%) cuts into the top of the head. A lower percentage shifts the visible
-// window up — keeping the top of the photo and cropping from the bottom
-// (chest/shoulders) instead, which is harmless.
-const attorneyPhotoFocalY: Record<string, number> = {
-  "patrick-ochwa": 15,
-  "eva-wangui-kahiti": 15,
-  "samuel-ouma": 20,
-  "job-weloba": 20,
-  "augustus-wafula": 20,
-};
-
-export function attorneyPhotoStyle(slug: string): CSSProperties | undefined {
-  const x = attorneyPhotoFocalX[slug];
-  const y = attorneyPhotoFocalY[slug];
-  if (x === undefined && y === undefined) return undefined;
-  return { objectPosition: `${x ?? 50}% ${y ?? 50}%` };
+// Every attorney headshot is docked to the top: cropping boxes across the site
+// are wider/shorter than these portrait photos, and a centered crop (the CSS
+// default) cuts into the top of the head. Anchoring to the top keeps the whole
+// head in frame and crops from the bottom (chest/shoulders) instead, which is
+// always harmless.
+export function attorneyPhotoStyle(slug: string): CSSProperties {
+  const x = attorneyPhotoFocalX[slug] ?? 50;
+  return { objectPosition: `${x}% top` };
 }

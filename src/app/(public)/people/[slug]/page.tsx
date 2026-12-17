@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAttorneyBySlug, getAttorneys } from "@/lib/data/attorneys";
 import { Reveal } from "@/components/ui/reveal";
-import { PersonIcon, CheckIcon } from "@/lib/icons";
+import { PersonIcon, CheckIcon, MailIcon } from "@/lib/icons";
 import { attorneyPhotoStyle } from "@/lib/attorney-photo-position";
 
 const TIER_LABEL: Record<string, string> = {
@@ -77,6 +77,15 @@ export default async function AttorneyPage({ params }: { params: Promise<{ slug:
             </h1>
             <p className="mt-1 text-slate">{attorney.title}</p>
             {attorney.office && <p className="mt-1 text-sm text-slate">{attorney.office.name}</p>}
+            {attorney.email && (
+              <a
+                href={`mailto:${attorney.email}`}
+                className="mt-3 inline-flex items-center gap-2 rounded-full border border-border bg-white px-4 py-2 text-sm text-charcoal transition-colors hover:border-purple-500 hover:text-purple-600"
+              >
+                <MailIcon className="h-4 w-4 text-purple-600" />
+                {attorney.email}
+              </a>
+            )}
           </div>
         </div>
       </Reveal>

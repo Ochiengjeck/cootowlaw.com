@@ -126,11 +126,11 @@ async function main() {
   // Attorney headshots (only confidently name-matched files — see conversation notes;
   // only Hellen Akoth Omollo has no verified photo and keeps the initials-avatar fallback)
   const attorneyPhotos: Record<string, string> = {
-    "patrick-ochwa": "/images/team/patrick-ochwa.webp",
-    "samuel-ouma": "/images/team/samuel-ouma.webp",
-    "job-weloba": "/images/team/job-weloba.webp",
-    "augustus-wafula": "/images/team/augustus-wafula.webp",
-    "eva-wangui-kahiti": "/images/team/eva-wangui-kahiti.webp",
+    "patrick-ochwa": "/images/team/patrick-ochwa.jpeg",
+    "samuel-ouma": "/images/team/samuel-ouma.jpeg",
+    "job-weloba": "/images/team/job-weloba.jpeg",
+    "augustus-wafula": "/images/team/augustus-wafula.jpeg",
+    "eva-wangui-kahiti": "/images/team/eva-wangui-kahiti.jpeg",
     "faith-sulwe": "/images/team/faith-sulwe.webp",
     "lenin-awino": "/images/team/lenin-awino.webp",
     "elsie-oile": "/images/team/elsie-oile.jpeg",

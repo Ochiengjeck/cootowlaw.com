@@ -68,6 +68,7 @@ async function main() {
       tier: a.tier,
       bioHtml: a.bioHtml,
       credentials: a.credentials,
+      email: a.email,
       officeId: a.officeSlug ? officeBySlug.get(a.officeSlug) ?? null : null,
       sortOrder: a.sortOrder,
     });

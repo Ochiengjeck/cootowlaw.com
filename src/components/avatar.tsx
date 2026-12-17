@@ -27,6 +27,7 @@ export function Avatar({
           alt={photo.alt || `${name} portrait`}
           fill
           sizes={`${size}px`}
+          quality={90}
           style={slug ? attorneyPhotoStyle(slug) : undefined}
           className="object-cover"
         />

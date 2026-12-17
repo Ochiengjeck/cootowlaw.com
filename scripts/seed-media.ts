@@ -150,7 +150,7 @@ async function main() {
     "roselyne-alwar": "/images/team/roselyne-alwar.webp",
     "ruth-ndunge-matheka": "/images/team/ruth-ndunge-matheka.webp",
     "sylvia-rebecca-gombe-ndeleko": "/images/team/sylvia-rebecca-gombe-ndeleko.webp",
-    "yvonne-omollo": "/images/team/yvonne-omollo.jpg",
+    "yvonne-omollo": "/images/team/yvonne-omollo.jpeg",
   };
   let count = 0;
   for (const [slug, url] of Object.entries(attorneyPhotos)) {

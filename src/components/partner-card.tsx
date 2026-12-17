@@ -39,6 +39,7 @@ export function PartnerCard({ attorney }: { attorney: PartnerCardAttorney }) {
             alt={attorney.photo.alt || attorney.name}
             fill
             sizes="(min-width: 1024px) 360px, 100vw"
+            quality={90}
             style={attorneyPhotoStyle(attorney.slug)}
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />

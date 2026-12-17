@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   images: {
     remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
+    qualities: [75, 90],
   },
   turbopack: {
     rules: {

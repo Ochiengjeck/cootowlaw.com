@@ -33,12 +33,6 @@ export default async function AttorneyPage({ params }: { params: Promise<{ slug:
   const attorney = await getAttorneyBySlug(slug);
   if (!attorney) notFound();
 
-  const jumpSections = [
-    attorney.bioHtml ? { id: "background", label: "Background" } : null,
-    attorney.credentials ? { id: "credentials", label: "Credentials" } : null,
-    attorney.practiceAreas.length > 0 ? { id: "practice-areas", label: "Practice Areas" } : null,
-  ].filter((s): s is { id: string; label: string } => s !== null);
-
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
       <Reveal>
@@ -59,6 +53,7 @@ export default async function AttorneyPage({ params }: { params: Promise<{ slug:
                 alt={attorney.photo.alt || attorney.name}
                 fill
                 sizes="208px"
+                quality={90}
                 style={attorneyPhotoStyle(attorney.slug)}
                 className="object-cover"
               />
@@ -89,28 +84,6 @@ export default async function AttorneyPage({ params }: { params: Promise<{ slug:
           </div>
         </div>
       </Reveal>
-
-      {jumpSections.length > 1 && (
-        <Reveal delay={110}>
-          <nav
-            aria-label="Jump to section"
-            className="mt-8 flex flex-wrap items-center gap-2 border-b border-border pb-6"
-          >
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate">
-              Navigate to
-            </span>
-            {jumpSections.map((section) => (
-              <a
-                key={section.id}
-                href={`#${section.id}`}
-                className="rounded-full border border-border px-3 py-1.5 text-xs font-medium text-charcoal transition-colors hover:border-purple-500 hover:text-purple-600"
-              >
-                {section.label}
-              </a>
-            ))}
-          </nav>
-        </Reveal>
-      )}
 
       {attorney.bioHtml && (
         <Reveal delay={140}>

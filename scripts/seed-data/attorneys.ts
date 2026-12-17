@@ -96,14 +96,13 @@ export const attorneysSeed: AttorneySeed[] = [
     name: "Faith Sulwe",
     title: "Senior Associate",
     tier: "associate",
-    credentials:
-      "LLB, University of Nairobi (2014); Master's in International Maritime Law, IMO-International Maritime Law Institute (Malta); currently pursuing a PhD in Law, University of Nairobi; Advocate of the High Court of Kenya (admitted 2017)",
+    credentials: null,
     bioHtml:
-      "<p>Faith's practice covers Maritime Law, Mergers &amp; Acquisitions, Corporate Commercial matters, Real Estate &amp; Property, Due Diligence, and Environment &amp; Conservation.</p>",
-    email: null,
+      "<p>Faith Sulwe is a Senior Associate at Cootow &amp; Associates Advocates, an Advocate of the High Court of Kenya and an accredited professional mediator. A graduate of the Nairobi University (LL.B., 2014), she was admitted to the Roll of Advocates in 2017 and holds a Master's Degree in International Maritime Law (with Distinction) from the IMO International Maritime Law Institute, Malta and currently a PhD Candidate at the Nairobi University. Her particular strengths are in maritime and shipping law, conveyancing, property, commercial transactions and marine environmental law.</p><p>She has handled some highly complex transactions, bringing strong analytical and research skills and a solution-oriented approach to each matter. She is also an adjunct trainer at the Kenya School of Law.</p><h3>Areas of Practice</h3><ul><li>Maritime and shipping law: Provides consultancy and advisory on shipping matters and marine environmental law.</li><li>Corporate and commercial law: Including commercial transactions, mergers and acquisitions, ESG Compliance.</li><li>Real estate and conveyancing: property due diligence and transactions, transfers, charges and perfection of securities and conversion of title and long-term lease to sectional titles.</li><li>Environmental law: environmental and conservation matters.</li><li>Mediation: accredited professional mediator</li></ul><h3>Selected Experience</h3><ul><li>Mergers and Acquisitions. Has successfully undertaken merger and acquisitions from due diligence to the Completion of the transaction in both energy and manufacturing industries.</li><li>Foreign Market Entry. Assisted foreign clients in establishing operations in Kenya, including representative offices for foreign banks in Nairobi.</li><li>Intellectual Property Settlement. Handled copyright matters including successfully negotiating a settlement in a copyright infringement matter.</li><li>Conveyancing: Have handled complex transactions on behalf of corporate, corporations and individual client.</li><li>Training and Mentorship. Adjunct trainer and consultant with the Continuing Professional Development, Projects and Research division of the Kenya School of Law (2022 to date), and has assisted in training trainee advocates.</li><li>Academic Recognition. Recipient of the Dr. Kofi Best African Scholar award and an ITF Seafarers' Trust fellow at the IMO-International Maritime Law Institute.</li></ul><h3>Professional Memberships</h3><ul><li>Law Society of Kenya</li><li>East African Bar Association</li><li>Federation of Women Lawyers (FIDA-Kenya)</li></ul><h3>Education</h3><ul><li>PhD in Law (ongoing), University of Nairobi</li><li>Master's Degree in International Maritime Law (with Distinction), IMO International Maritime Law Institute, Malta</li><li>Postgraduate Diploma in Law, Kenya School of Law</li><li>Bachelor of Laws (Second Class Honours, Upper Division), University of Nairobi</li></ul>",
+    email: "sulwe@cootowlaw.com",
     officeSlug: null,
     sortOrder: 1,
-    practiceAreaSlugs: ["corporate-commercial-law"],
+    practiceAreaSlugs: ["corporate-commercial-law", "conveyancing-real-estate", "litigation", "arbitration"],
   },
   {
     slug: "lenin-awino",
@@ -149,13 +148,13 @@ export const attorneysSeed: AttorneySeed[] = [
     name: "Valerie Mboya",
     title: "Associate Advocate",
     tier: "associate",
-    credentials: "Advocate of the High Court of Kenya",
+    credentials: null,
     bioHtml:
-      "<p>Valerie (full name Mboya Valerie Mutheu) is a results-driven legal practitioner handling matters before the superior courts, subordinate courts, specialised tribunals, and quasi-judicial bodies across Kenya. Her practice covers civil and commercial litigation, insurance law, employment law, family law, estate planning, procurement law, intellectual property, and admiralty and maritime law. Her clients include corporate clients, insurers, financial institutions, public entities, and private individuals.</p>",
+      "<p>Valerie Mboya is an Advocate of the High Court of Kenya admitted to the Bar in June 2023. She holds a Bachelor of Laws (LL.B) (Hons) from the Catholic University of Eastern Africa and a Postgraduate Diploma in Law from the Kenya School of Law.</p><p>Valerie is a legal practitioner with a broad-based practice and extensive experience in civil and commercial litigation, insurance law, employment law, family law, estate planning, procurement law, intellectual property, and admiralty and maritime law. She advises and represents corporate clients, insurers, financial institutions, public entities, and private individuals in a broad range of contentious and advisory matters. Her practice includes representation before the superior courts, subordinate courts, specialized tribunals, and other quasi-judicial bodies across Kenya.</p><p>She combines careful legal analysis with a practical understanding of her clients' commercial and personal objectives. Her approach is grounded in professionalism, integrity, responsiveness, and the pursuit of timely and effective legal solutions.</p><h3>Areas of Practice</h3><ul><li>emerging and evolving areas of law: Including ESG, climate change litigation, legal technology, data protection, and the regulatory frameworks shaping businesses and institutions.</li><li>Litigation: Insurance, employment and labour related matters, family law, estate planning, procurement law, intellectual property, and admiralty and maritime law.</li></ul><p>She is committed to continuous professional development and to delivering innovative, strategic, and practical legal solutions that respond to the evolving needs of her clients.</p><p>Beyond her legal practice, Valerie is actively engaged in the wider legal profession.</p><h3>Professional Memberships</h3><ul><li>The East Africa Law Society (EALS) where she serves in the Young Lawyers Committee</li><li>The Law Society of Kenya (LSK) where she serves as Environment and Climate Committee</li><li>The Mombasa Law Society (MLS) serving in the IT and Tech Committee</li></ul><p>Through these engagements, she contributes to initiatives relating to young lawyers' professional development, environmental and climate justice, and legal technology and innovation.</p>",
     email: null,
     officeSlug: null,
     sortOrder: 5,
-    practiceAreaSlugs: ["litigation"],
+    practiceAreaSlugs: ["litigation", "intellectual-property-law"],
   },
   {
     slug: "yvonne-omollo",

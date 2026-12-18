@@ -143,15 +143,15 @@ export const attorneysSeed: AttorneySeed[] = [
   {
     slug: "lenin-awino",
     name: "Lenin Owuor Awino",
-    title: "Senior Associate, Dispute Resolution",
+    title: "Senior Associate",
     tier: "associate",
-    credentials: "LLB, Kenyatta University; Postgraduate Diploma in Law, Kenya School of Law",
+    credentials: null,
     bioHtml:
-      "<p>Lenin's practice covers dispute resolution, insurance litigation, banking and commercial litigation, defamation, and employment and labour disputes. He successfully defended a commercial bank against a KES 200 million constructive-dismissal claim at the Employment and Labour Relations Court, which was fully dismissed.</p>",
-    email: null,
+      "<p>Lenin Owuor Awino is a Senior Associate at Cootow &amp; Associates Advocates, an Advocate of the High Court of Kenya. A graduate of Kenyatta University (LL.B., 2014), he was admitted to the Roll of Advocates in 2019. His particular strengths include constitutional petitions, Insurance, banking and commercial litigation, defamation, employment and labour disputes from various target sectors including financial services and manufacturing &amp; industries.</p><h3>Areas of Practice</h3><ul><li>Employment law: Provides advisory on laws governing employer-employee relationships.</li><li>Corporate and commercial law: commercial litigation involving contracts, leases charges, debentures and other commercial disputes.</li></ul><h3>Selected Experience</h3><ul><li>Employment Law. He was the lead counsel in representing a leading commercial bank against a 200 million Shillings claim in the Employment and Labour Relations Court, filed by a former employee seeking damages for alleged Constructive dismissal. He successfully had the entire claim dismissed.</li><li>Corporate and commercial law. Lead counsel in a claim where a leading commercial bank was seeking to recover sums advanced under a Shari'ah-compliant Musharakah financing facility. He successfully had judgment entered in favour of the bank for 146 million Shillings.</li></ul><h3>Professional Memberships</h3><ul><li>Law Society of Kenya</li><li>East African Bar Association</li></ul><h3>Education</h3><ul><li>Postgraduate Diploma in Law, Kenya School of Law</li><li>Bachelor of Laws (Hons), Kenyatta University</li></ul>",
+    email: "lenin@cootowlaw.com",
     officeSlug: null,
     sortOrder: 2,
-    practiceAreaSlugs: ["litigation"],
+    practiceAreaSlugs: ["litigation", "corporate-commercial-law"],
   },
   {
     slug: "elsie-oile",
@@ -219,7 +219,10 @@ export const attorneysSeed: AttorneySeed[] = [
   { slug: "irene-nakiete-kihara", name: "Irene Nakiete Kihara", title: "Receptionist", tier: "staff", credentials: null, bioHtml: null, email: null, officeSlug: null, sortOrder: 10, practiceAreaSlugs: [] },
   { slug: "maurice-ochieng-odongo", name: "Maurice Ochieng Odongo", title: "Senior Clerk", tier: "staff", credentials: null, bioHtml: null, email: null, officeSlug: null, sortOrder: 11, practiceAreaSlugs: [] },
   { slug: "nelson-mwachambi-nyiro", name: "Nelson Mwachambi Nyiro", title: "Senior Clerk", tier: "staff", credentials: null, bioHtml: null, email: null, officeSlug: null, sortOrder: 12, practiceAreaSlugs: [] },
-  { slug: "roselyne-alwar", name: "Roselyne Alwar", title: "Senior Secretary", tier: "staff", credentials: null, bioHtml: null, email: null, officeSlug: null, sortOrder: 13, practiceAreaSlugs: [] },
+  { slug: "roselyne-alwar", name: "Roselyne Alwar", title: "Senior Secretary", tier: "staff", credentials: null, bioHtml: null, email: null, officeSlug: "mombasa", sortOrder: 13, practiceAreaSlugs: [] },
   { slug: "ruth-ndunge-matheka", name: "Ruth Ndunge Matheka", title: "Messenger", tier: "staff", credentials: null, bioHtml: null, email: null, officeSlug: null, sortOrder: 14, practiceAreaSlugs: [] },
   { slug: "sylvia-rebecca-gombe-ndeleko", name: "Sylvia Rebecca Gombe Ndeleko", title: "Senior Secretary", tier: "staff", credentials: null, bioHtml: null, email: null, officeSlug: null, sortOrder: 15, practiceAreaSlugs: [] },
+  { slug: "everline-chimau", name: "Everline Chimau", title: "Secretary", tier: "staff", credentials: null, bioHtml: null, email: null, officeSlug: "nairobi", sortOrder: 16, practiceAreaSlugs: [] },
+  { slug: "kevin", name: "Kevin", title: "Clerk", tier: "staff", credentials: null, bioHtml: null, email: null, officeSlug: null, sortOrder: 17, practiceAreaSlugs: [] },
+  { slug: "rose-nairobi", name: "Rose", title: "Secretary", tier: "staff", credentials: null, bioHtml: null, email: null, officeSlug: "nairobi", sortOrder: 18, practiceAreaSlugs: [] },
 ];

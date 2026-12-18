@@ -123,8 +123,7 @@ async function main() {
   }
   console.log(`  news cover images wired: ${newsCount}/${Object.keys(newsCoverImages).length}`);
 
-  // Attorney headshots (only confidently name-matched files — see conversation notes;
-  // only Hellen Akoth Omollo has no verified photo and keeps the initials-avatar fallback)
+  // Attorney headshots (only confidently name-matched files — see conversation notes)
   const attorneyPhotos: Record<string, string> = {
     "patrick-ochwa": "/images/team/patrick-ochwa.jpeg",
     "samuel-ouma": "/images/team/samuel-ouma.jpeg",
@@ -136,21 +135,25 @@ async function main() {
     "elsie-oile": "/images/team/elsie-oile.jpeg",
     "clara-atsanga": "/images/team/clara-atsanga.jpg",
     "valerie-mboya": "/images/team/valerie-mboya.jpeg",
-    "lucky-kaingu-kangwangu": "/images/team/lucky-kaingu-kangwangu.webp",
-    "john-mwanzia-mutambuki": "/images/team/john-mwanzia-mutambuki.webp",
+    "lucky-kaingu-kangwangu": "/images/team/lucky-kaingu-kangwangu.jpeg",
+    "john-mwanzia-mutambuki": "/images/team/john-mwanzia-mutambuki.jpeg",
     "beatrice-kariuki-ruguru": "/images/team/beatrice-kariuki-ruguru.webp",
-    "emily-shitoko": "/images/team/emily-shitoko.webp",
-    "alfred-soita": "/images/team/alfred-soita.webp",
-    "nicholas-baraza": "/images/team/nicholas-baraza.webp",
-    "sally-chepkemboi": "/images/team/sally-chepkemboi.webp",
+    "emily-shitoko": "/images/team/emily-shitoko.jpeg",
+    "alfred-soita": "/images/team/alfred-soita.jpeg",
+    "nicholas-baraza": "/images/team/nicholas-baraza.jpeg",
+    "sally-chepkemboi": "/images/team/sally-chepkemboi.jpeg",
     "evana-adema-ambeni-mukonjero": "/images/team/evana-adema-ambeni-mukonjero.webp",
     "irene-nakiete-kihara": "/images/team/irene-nakiete-kihara.webp",
-    "maurice-ochieng-odongo": "/images/team/maurice-ochieng-odongo.webp",
-    "nelson-mwachambi-nyiro": "/images/team/nelson-mwachambi-nyiro.webp",
-    "roselyne-alwar": "/images/team/roselyne-alwar.webp",
-    "ruth-ndunge-matheka": "/images/team/ruth-ndunge-matheka.webp",
-    "sylvia-rebecca-gombe-ndeleko": "/images/team/sylvia-rebecca-gombe-ndeleko.webp",
+    "maurice-ochieng-odongo": "/images/team/maurice-ochieng-odongo.jpeg",
+    "nelson-mwachambi-nyiro": "/images/team/nelson-mwachambi-nyiro.jpeg",
+    "roselyne-alwar": "/images/team/roselyne-alwar.jpeg",
+    "everline-chimau": "/images/team/everline-chimau.jpeg",
+    "kevin": "/images/team/kevin.jpeg",
+    "rose-nairobi": "/images/team/rose-nairobi.jpeg",
+    "ruth-ndunge-matheka": "/images/team/ruth-ndunge-matheka.jpeg",
+    "sylvia-rebecca-gombe-ndeleko": "/images/team/sylvia-rebecca-gombe-ndeleko.jpeg",
     "yvonne-omollo": "/images/team/yvonne-omollo.jpeg",
+    "hellen-akoth-omollo": "/images/team/hellen-akoth-omollo.jpeg",
   };
   let count = 0;
   for (const [slug, url] of Object.entries(attorneyPhotos)) {

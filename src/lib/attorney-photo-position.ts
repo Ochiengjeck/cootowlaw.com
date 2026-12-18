@@ -11,7 +11,6 @@ const attorneyPhotoFocalX: Record<string, number> = {
   "samuel-ouma": 85,
   "augustus-wafula": 85,
   "john-mwanzia-mutambuki": 39,
-  "roselyne-alwar": 73,
 };
 
 // Every attorney headshot is docked to the top: cropping boxes across the site

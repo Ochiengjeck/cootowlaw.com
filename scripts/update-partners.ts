@@ -35,7 +35,7 @@ type Partner = {
   name?: string;
   title: string;
   email: string | null;
-  bioHtml: string;
+  bioHtml: string | null;
   credentials: string | null;
   practiceAreaSlugs: string[];
   officeSlug?: "nairobi";
@@ -119,12 +119,12 @@ const PARTNERS: Partner[] = [
   },
   {
     slug: "lenin-awino",
-    title: "Senior Associate, Dispute Resolution",
-    email: null,
-    credentials: "LLB, Kenyatta University; Postgraduate Diploma in Law, Kenya School of Law",
+    title: "Senior Associate",
+    email: "lenin@cootowlaw.com",
+    credentials: null,
     bioHtml:
-      "<p>Lenin's practice covers dispute resolution, insurance litigation, banking and commercial litigation, defamation, and employment and labour disputes. He successfully defended a commercial bank against a KES 200 million constructive-dismissal claim at the Employment and Labour Relations Court, which was fully dismissed.</p>",
-    practiceAreaSlugs: ["litigation"],
+      "<p>Lenin Owuor Awino is a Senior Associate at Cootow &amp; Associates Advocates, an Advocate of the High Court of Kenya. A graduate of Kenyatta University (LL.B., 2014), he was admitted to the Roll of Advocates in 2019. His particular strengths include constitutional petitions, Insurance, banking and commercial litigation, defamation, employment and labour disputes from various target sectors including financial services and manufacturing &amp; industries.</p><h3>Areas of Practice</h3><ul><li>Employment law: Provides advisory on laws governing employer-employee relationships.</li><li>Corporate and commercial law: commercial litigation involving contracts, leases charges, debentures and other commercial disputes.</li></ul><h3>Selected Experience</h3><ul><li>Employment Law. He was the lead counsel in representing a leading commercial bank against a 200 million Shillings claim in the Employment and Labour Relations Court, filed by a former employee seeking damages for alleged Constructive dismissal. He successfully had the entire claim dismissed.</li><li>Corporate and commercial law. Lead counsel in a claim where a leading commercial bank was seeking to recover sums advanced under a Shari'ah-compliant Musharakah financing facility. He successfully had judgment entered in favour of the bank for 146 million Shillings.</li></ul><h3>Professional Memberships</h3><ul><li>Law Society of Kenya</li><li>East African Bar Association</li></ul><h3>Education</h3><ul><li>Postgraduate Diploma in Law, Kenya School of Law</li><li>Bachelor of Laws (Hons), Kenyatta University</li></ul>",
+    practiceAreaSlugs: ["litigation", "corporate-commercial-law"],
   },
   {
     slug: "valerie-mboya",
@@ -134,6 +134,107 @@ const PARTNERS: Partner[] = [
     bioHtml:
       "<p>Valerie Mboya is an Advocate of the High Court of Kenya admitted to the Bar in June 2023. She holds a Bachelor of Laws (LL.B) (Hons) from the Catholic University of Eastern Africa and a Postgraduate Diploma in Law from the Kenya School of Law.</p><p>Valerie is a legal practitioner with a broad-based practice and extensive experience in civil and commercial litigation, insurance law, employment law, family law, estate planning, procurement law, intellectual property, and admiralty and maritime law. She advises and represents corporate clients, insurers, financial institutions, public entities, and private individuals in a broad range of contentious and advisory matters. Her practice includes representation before the superior courts, subordinate courts, specialized tribunals, and other quasi-judicial bodies across Kenya.</p><p>She combines careful legal analysis with a practical understanding of her clients' commercial and personal objectives. Her approach is grounded in professionalism, integrity, responsiveness, and the pursuit of timely and effective legal solutions.</p><h3>Areas of Practice</h3><ul><li>emerging and evolving areas of law: Including ESG, climate change litigation, legal technology, data protection, and the regulatory frameworks shaping businesses and institutions.</li><li>Litigation: Insurance, employment and labour related matters, family law, estate planning, procurement law, intellectual property, and admiralty and maritime law.</li></ul><p>She is committed to continuous professional development and to delivering innovative, strategic, and practical legal solutions that respond to the evolving needs of her clients.</p><p>Beyond her legal practice, Valerie is actively engaged in the wider legal profession.</p><h3>Professional Memberships</h3><ul><li>The East Africa Law Society (EALS) where she serves in the Young Lawyers Committee</li><li>The Law Society of Kenya (LSK) where she serves as Environment and Climate Committee</li><li>The Mombasa Law Society (MLS) serving in the IT and Tech Committee</li></ul><p>Through these engagements, she contributes to initiatives relating to young lawyers' professional development, environmental and climate justice, and legal technology and innovation.</p>",
     practiceAreaSlugs: ["litigation", "intellectual-property-law"],
+  },
+  // --- Staff: photo-only refresh, content unchanged ---
+  {
+    slug: "lucky-kaingu-kangwangu",
+    title: "Office Manager / Accountant",
+    email: null,
+    credentials: null,
+    bioHtml: null,
+    practiceAreaSlugs: [],
+    tier: "staff",
+  },
+  {
+    slug: "john-mwanzia-mutambuki",
+    title: "Staff Manager",
+    email: null,
+    credentials: null,
+    bioHtml: null,
+    practiceAreaSlugs: [],
+    tier: "staff",
+  },
+  {
+    slug: "emily-shitoko",
+    title: "Office Messenger",
+    email: null,
+    credentials: null,
+    bioHtml: null,
+    practiceAreaSlugs: [],
+    tier: "staff",
+  },
+  {
+    slug: "alfred-soita",
+    title: "Senior Clerk",
+    email: null,
+    credentials: null,
+    bioHtml: null,
+    practiceAreaSlugs: [],
+    tier: "staff",
+  },
+  {
+    slug: "nicholas-baraza",
+    title: "Nairobi Office Accounts Manager",
+    email: null,
+    credentials: null,
+    bioHtml: null,
+    practiceAreaSlugs: [],
+    tier: "staff",
+    officeSlug: "nairobi",
+  },
+  {
+    slug: "sally-chepkemboi",
+    title: "Secretary",
+    email: null,
+    credentials: null,
+    bioHtml: null,
+    practiceAreaSlugs: [],
+    tier: "staff",
+  },
+  {
+    slug: "hellen-akoth-omollo",
+    title: "Secretary",
+    email: null,
+    credentials: null,
+    bioHtml: null,
+    practiceAreaSlugs: [],
+    tier: "staff",
+  },
+  {
+    slug: "maurice-ochieng-odongo",
+    title: "Senior Clerk",
+    email: null,
+    credentials: null,
+    bioHtml: null,
+    practiceAreaSlugs: [],
+    tier: "staff",
+  },
+  {
+    slug: "nelson-mwachambi-nyiro",
+    title: "Senior Clerk",
+    email: null,
+    credentials: null,
+    bioHtml: null,
+    practiceAreaSlugs: [],
+    tier: "staff",
+  },
+  {
+    slug: "ruth-ndunge-matheka",
+    title: "Messenger",
+    email: null,
+    credentials: null,
+    bioHtml: null,
+    practiceAreaSlugs: [],
+    tier: "staff",
+  },
+  {
+    slug: "sylvia-rebecca-gombe-ndeleko",
+    title: "Senior Secretary",
+    email: null,
+    credentials: null,
+    bioHtml: null,
+    practiceAreaSlugs: [],
+    tier: "staff",
   },
 ];
 
